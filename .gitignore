@@ -11,3 +11,17 @@ backend/staticfiles/
 backend/__pycache__/
 **/__pycache__/
 .dev-skip-login
+
+# Non-code documents, reports, submission packages & local tooling (keep locally only)
+Nộp lên excel/
+DFD OMS-WMS/
+docs/
+Danh_Sach_Yeu_Cau_FR_va_NFR.xlsx
+kich_ban_demo_12_phut_tong_quan.md
+.agents/
+.specify/
+specs/
+set
+*.docx
+*.pdf
+*.xlsx
