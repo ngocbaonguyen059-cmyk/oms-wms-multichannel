@@ -1,0 +1,15 @@
+[Unit]
+Description=OMS-WMS Expired Order Hold Release Sweep (FR-26)
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=oms
+Group=oms
+WorkingDirectory=/opt/oms-wms/backend
+EnvironmentFile=/etc/oms-wms/oms.env
+ExecStart=/opt/oms-wms/.venv/bin/python manage.py release_expired_holds
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/oms-wms

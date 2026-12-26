@@ -1,0 +1,26 @@
+[Unit]
+Description=OMS-WMS Django Web Server (Gunicorn/ASGI)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=notify
+User=oms
+Group=oms
+WorkingDirectory=/opt/oms-wms/backend
+EnvironmentFile=/etc/oms-wms/oms.env
+ExecStart=/opt/oms-wms/.venv/bin/gunicorn config.wsgi:application -c /opt/oms-wms/deploy/gunicorn.conf.py
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+RestartSec=3
+TimeoutStopSec=30
+LimitNOFILE=65536
+
+# Harden service sandbox
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/oms-wms /var/backups/oms-wms
+
+[Install]
+WantedBy=multi-user.target

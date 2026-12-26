@@ -1,0 +1,54 @@
+{
+  "databaseEngine": "sqlite",
+  "nfr01_inventoryLock": {
+    "targetMs": 1000.0,
+    "passed": true,
+    "count": 30,
+    "minMs": 15.38,
+    "p50Ms": 26.98,
+    "p95Ms": 61.72,
+    "p99Ms": 86.63,
+    "maxMs": 86.63
+  },
+  "nfr02_barcodeVerify": {
+    "targetMs": 200.0,
+    "passed": true,
+    "count": 30,
+    "minMs": 5.97,
+    "p50Ms": 6.61,
+    "p95Ms": 21.67,
+    "p99Ms": 38.0,
+    "maxMs": 38.0
+  },
+  "nfr03_sseAtpBroadcast": {
+    "targetMs": 3000.0,
+    "passed": true,
+    "count": 5,
+    "minMs": 20.97,
+    "p50Ms": 23.12,
+    "p95Ms": 23.89,
+    "p99Ms": 23.89,
+    "maxMs": 23.89
+  },
+  "nfr06_concurrentLoad": {
+    "transactions": 200,
+    "writeTransactions": 40,
+    "workers": 8,
+    "elapsedSeconds": 1.788,
+    "achievedTps": 111.9,
+    "succeeded": 165,
+    "conflicts409": 35,
+    "errors5xx": 0,
+    "deadlocks": 0,
+    "ledgerConsistent": true,
+    "invariantsOk": true,
+    "deadlockFree": true,
+    "meets200TpsTarget": false,
+    "count": 200,
+    "minMs": 4.2,
+    "p50Ms": 62.63,
+    "p95Ms": 122.23,
+    "p99Ms": 194.88,
+    "maxMs": 401.55
+  }
+}

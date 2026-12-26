@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+*.log
+test-results/
+backend/*.sqlite3*
+backend/db.staging.sqlite3*
+backend/backups/
+backend/.development-secret
+backend/staticfiles/
+backend/__pycache__/
+**/__pycache__/
+.dev-skip-login

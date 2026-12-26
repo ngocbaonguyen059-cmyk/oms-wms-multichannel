@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Sales Channels — OMS-WMS Demo Simulator</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="demo-banner" role="banner">
+    DEMO TOOL: not part of the product. It stands in for real sales channels.
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-brand">
+      <h1>Mock Sales Channels</h1>
+      <span id="mock-target-badge" class="pill pill-indigo">MOCK TARGET</span>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="field-inline">
+        <label>Send as</label>
+        <div class="channel-picker" id="channel-picker" role="radiogroup" aria-label="Select channel">
+          <button type="button" class="ch-btn active" data-channel="A">Channel A</button>
+          <button type="button" class="ch-btn" data-channel="B">Channel B</button>
+          <button type="button" class="ch-btn" data-channel="C">Channel C</button>
+        </div>
+      </div>
+
+      <div class="field-inline target-field">
+        <label for="target-url">Target Base URL</label>
+        <input id="target-url" type="url" placeholder="http://localhost:4000/mock-target">
+      </div>
+
+      <button type="button" id="reset-mock-btn" class="btn btn-ghost small" hidden>Reset Mock Stock</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Row 1: Single Events + Bulk Send -->
+    <section class="grid-2">
+      <!-- Single Events -->
+      <article class="card">
+        <div class="card-head">
+          <h2>Single Events</h2>
+          <span class="hint">Outbound webhooks signed with HMAC-SHA256</span>
+        </div>
+
+        <div class="control-group">
+          <div class="row-wrap">
+            <label class="mini-field">
+              <span>Payment Status (New Order)</span>
+              <select id="new-order-payment">
+                <option value="PAID">PAID</option>
+                <option value="PENDING">PENDING (+30m deadline)</option>
+              </select>
+            </label>
+            <button type="button" id="btn-new-order" class="btn btn-primary">New Order</button>
+            <button type="button" id="btn-stock-snapshot" class="btn btn-secondary">Stock Snapshot</button>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="control-group">
+          <div class="row-wrap">
+            <label class="mini-field grow">
+              <span>Order ID (for Cancel / Return / Payment)</span>
+              <div class="order-id-combo">
+                <select id="order-id-select" aria-label="Pick sent order">
+                  <option value="">-- Pick recent order --</option>
+                </select>
+                <input id="order-id-input" type="text" placeholder="e.g. A-000001">
+              </div>
+            </label>
+          </div>
+          <div class="row-wrap">
+            <button type="button" id="btn-cancel-order" class="btn btn-secondary">Cancel Order</button>
+            <button type="button" id="btn-report-return" class="btn btn-secondary">Report Return</button>
+            <select id="payment-update-status" aria-label="Payment update status" class="compact-select">
+              <option value="PAID">PAID</option>
+              <option value="FAILED">FAILED</option>
+              <option value="EXPIRED">EXPIRED</option>
+            </select>
+            <button type="button" id="btn-payment-status" class="btn btn-secondary">Payment Status</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bulk Send -->
+      <article class="card">
+        <div class="card-head">
+          <h2>Bulk Send</h2>
+          <span class="hint">Non-blocking · Concurrency cap: 20</span>
+        </div>
+
+        <div class="bulk-form">
+          <label class="mini-field">
+            <span>Orders</span>
+            <input id="bulk-count" type="number" min="1" max="5000" value="200">
+          </label>
+          <label class="mini-field">
+            <span>Speed</span>
+            <select id="bulk-speed">
+              <option value="10_PER_MIN">10 / min</option>
+              <option value="60_PER_MIN" selected>60 / min</option>
+              <option value="ALL_AT_ONCE">All at once</option>
+            </select>
+          </label>
+          <label class="mini-field">
+            <span>SKU Mix</span>
+            <select id="bulk-mix">
+              <option value="VALID_ONLY">Valid only</option>
+              <option value="INCLUDE_ERRORS">Include a few errors</option>
+            </select>
+          </label>
+          <div class="bulk-actions">
+            <button type="button" id="btn-bulk-start" class="btn btn-primary">Start</button>
+            <button type="button" id="btn-bulk-stop" class="btn btn-danger" disabled>Stop</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar"><div id="bulk-progress-fill" class="progress-fill" style="width:0%"></div></div>
+          <span id="bulk-progress-text" class="progress-text">Idle (0 / 200)</span>
+        </div>
+
+        <div class="counters">
+          <div class="counter"><span>Sent</span><strong id="cnt-sent">0</strong></div>
+          <div class="counter ok"><span>Accepted</span><strong id="cnt-accepted">0</strong></div>
+          <div class="counter warn"><span>Rejected</span><strong id="cnt-rejected">0</strong></div>
+          <div class="counter err"><span>Allocation Failed</span><strong id="cnt-alloc">0</strong></div>
+          <div class="counter err"><span>Failed</span><strong id="cnt-failed">0</strong></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Row 2: Exception Scenarios -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Exception Scenarios</h2>
+        <span id="scenario-feedback" class="hint">One-click demo scenarios with expected outcomes</span>
+      </div>
+      <div class="scenario-grid">
+        <div class="scenario-box">
+          <button type="button" class="btn btn-indigo full" data-scenario="duplicate_order">Duplicate Order</button>
+          <p>Sends same <code>externalOrderId</code> twice &rarr; expect 1st <strong>ACCEPTED</strong>, 2nd <strong>REJECTED</strong> (duplicate).</p>
+        </div>
+        <div class="scenario-box">
+          <button type="button" class="btn btn-indigo full" data-scenario="over_stock">Order Above Stock</button>
+          <p>Sends huge qty (99,999) &rarr; expect <strong>ALLOCATION_FAILED</strong>.</p>
+        </div>
+        <div class="scenario-box">
+          <button type="button" class="btn btn-indigo full" data-scenario="unmapped_sku">Unmapped SKU</button>
+          <p>Uses a deliberately unmapped channel SKU &rarr; expect <strong>REJECTED</strong> (SKU not mapped).</p>
+        </div>
+        <div class="scenario-box">
+          <button type="button" class="btn btn-indigo full" data-scenario="cancel_before_order">Cancel Before Order</button>
+          <p>Sends <code>order.cancelled</code> for a new ID, then <code>order.created</code> for it &rarr; late create <strong>REJECTED</strong>.</p>
+        </div>
+        <div class="scenario-box">
+          <button type="button" class="btn btn-indigo full" data-scenario="refuse_stock_updates">Refuse Stock Updates</button>
+          <p>Switches selected channel to <strong>ALWAYS_500</strong>; trigger a stock change in OMS–WMS to verify retry backoff.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Row 3: Channel State Panel -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Channel State &amp; Incoming Pushes (OMS–WMS &rarr; Channel)</h2>
+        <span class="hint">Failure mode applies to <code>/mock-channels/:id/stock</code> &amp; <code>/order-status</code></span>
+      </div>
+      <div id="channel-state-grid" class="channel-state-grid"></div>
+    </section>
+
+    <!-- Row 4: Live Event Log -->
+    <section class="card">
+      <div class="card-head">
+        <div class="log-title">
+          <h2>Event Log</h2>
+          <span id="sse-status" class="pill pill-live">SSE Live</span>
+        </div>
+        <div class="log-tools">
+          <label class="filter-inline">
+            <span>Filter:</span>
+            <select id="log-channel-filter">
+              <option value="ALL">All channels</option>
+              <option value="A">Channel A</option>
+              <option value="B">Channel B</option>
+              <option value="C">Channel C</option>
+            </select>
+          </label>
+          <button type="button" id="btn-clear-log" class="btn btn-ghost small">Clear</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Channel</th>
+              <th>Event</th>
+              <th>HTTP Status</th>
+              <th>Latency</th>
+              <th>System Response</th>
+            </tr>
+          </thead>
+          <tbody id="event-log-body">
+            <tr><td colspan="6" class="empty-cell">No events yet. Send an event or run a scenario above.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+[Unit]
+Description=OMS-WMS Outbound Marketplace ATP & Status Sync Worker (FR-08..11, NFR-03, NFR-20)
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=oms
+Group=oms
+WorkingDirectory=/opt/oms-wms/backend
+EnvironmentFile=/etc/oms-wms/oms.env
+ExecStart=/opt/oms-wms/.venv/bin/python manage.py run_channel_sync
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/oms-wms

@@ -1,0 +1,514 @@
+[
+  {
+    "version": 1,
+    "id": "4d372e7b-af15-4336-9e53-172589dc1d0d",
+    "name": "Standard",
+    "unit": "m",
+    "floors": [
+      {
+        "id": "a912e083-589a-41ab-b5b2-f012731c66bb",
+        "name": "Ground floor",
+        "width": 60,
+        "height": 40,
+        "outline": null,
+        "items": [
+          {
+            "id": "4b703961-4682-4869-930e-91b0bee080bb",
+            "type": "zone",
+            "code": "ZONE-A",
+            "name": "Electronics",
+            "x": 4,
+            "y": 4,
+            "width": 23,
+            "height": 24,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          },
+          {
+            "id": "964807c4-6301-4da2-ba68-1516861c4ab6",
+            "type": "zone",
+            "code": "ZONE-B",
+            "name": "Home & apparel",
+            "x": 33,
+            "y": 4,
+            "width": 23,
+            "height": 24,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          },
+          {
+            "id": "b73a9872-d433-4071-9698-07ab7d1ad8e9",
+            "type": "aisle",
+            "code": "AISLE-01",
+            "name": "Main aisle",
+            "x": 28,
+            "y": 3,
+            "width": 4,
+            "height": 26,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          },
+          {
+            "id": "a4ac6d09-d1d2-4ab4-8e34-8dd9702db7fd",
+            "type": "rack",
+            "code": "RACK-01",
+            "name": "Electronics",
+            "x": 6,
+            "y": 8,
+            "width": 19,
+            "height": 2.5,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          },
+          {
+            "id": "7dbb22c4-0107-4555-b2b0-e618e6daf78a",
+            "type": "rack",
+            "code": "RACK-02",
+            "name": "Electronics",
+            "x": 6,
+            "y": 12.5,
+            "width": 19,
+            "height": 2.5,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          },
+          {
+            "id": "69f0a036-9ab0-4171-bfa6-f545653791c6",
+            "type": "rack",
+            "code": "RACK-03",
+            "name": "Electronics",
+            "x": 6,
+            "y": 17,
+            "width": 19,
+            "height": 2.5,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          },
+          {
+            "id": "2e3e7aa0-22c3-4b13-b004-3e9213159d97",
+            "type": "rack",
+            "code": "RACK-04",
+            "name": "Electronics",
+            "x": 6,
+            "y": 21.5,
+            "width": 19,
+            "height": 2.5,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          },
+          {
+            "id": "6c08fe5a-a990-4747-803d-3fa9024a217e",
+            "type": "rack",
+            "code": "RACK-05",
+            "name": "Home & apparel",
+            "x": 35,
+            "y": 8,
+            "width": 19,
+            "height": 2.5,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          },
+          {
+            "id": "7710f333-c541-4609-9140-9770ee003cfa",
+            "type": "rack",
+            "code": "RACK-06",
+            "name": "Home & apparel",
+            "x": 35,
+            "y": 12.5,
+            "width": 19,
+            "height": 2.5,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          },
+          {
+            "id": "e323ee18-1cac-4b8d-885e-d09574d5fcb8",
+            "type": "rack",
+            "code": "RACK-07",
+            "name": "Home & apparel",
+            "x": 35,
+            "y": 17,
+            "width": 19,
+            "height": 2.5,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          },
+          {
+            "id": "d2aa9aa1-1d48-4d11-a5e7-5c51fc43ced5",
+            "type": "rack",
+            "code": "RACK-08",
+            "name": "Home & apparel",
+            "x": 35,
+            "y": 21.5,
+            "width": 19,
+            "height": 2.5,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          },
+          {
+            "id": "28785e1c-a834-4dfa-8e1a-da78a2b26c2c",
+            "type": "receiving",
+            "code": "IN-01",
+            "name": "Inbound receiving",
+            "x": 4,
+            "y": 32,
+            "width": 11,
+            "height": 5,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          },
+          {
+            "id": "48027087-db84-4e19-ad00-202b6f83da49",
+            "type": "staging",
+            "code": "STAGE-01",
+            "name": "Sort & staging",
+            "x": 18,
+            "y": 31,
+            "width": 24,
+            "height": 6,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          },
+          {
+            "id": "70e28378-4fe4-427a-ad76-f84fdc549983",
+            "type": "dispatch",
+            "code": "OUT-01",
+            "name": "Outbound dispatch",
+            "x": 45,
+            "y": 32,
+            "width": 11,
+            "height": 5,
+            "rotation": 0,
+            "levels": 4,
+            "bays": 5,
+            "bins": 2,
+            "capacity": 1,
+            "notes": ""
+          }
+        ]
+      }
+    ],
+    "updatedAt": "2026-11-19T13:02:43.222Z"
+  },
+  {
+    "version": 1,
+    "id": "82de2f98-3f9a-4fda-9930-9ec53379e54c",
+    "name": "L outline",
+    "unit": "m",
+    "floors": [
+      {
+        "id": "5a5fcf1b-ee0e-408f-9581-69511c6797b8",
+        "name": "Ground floor",
+        "width": 60,
+        "height": 40,
+        "outline": [
+          [
+            0,
+            0
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            60,
+            22
+          ],
+          [
+            36,
+            22
+          ],
+          [
+            36,
+            40
+          ],
+          [
+            0,
+            40
+          ]
+        ],
+        "items": []
+      }
+    ],
+    "updatedAt": "2026-11-19T13:02:43.234Z"
+  },
+  {
+    "version": 1,
+    "id": "eeac80ce-76d2-443d-b3a1-af3a92350aa7",
+    "name": "L grid",
+    "unit": "m",
+    "floors": [
+      {
+        "id": "15a51bf4-1609-4995-b226-f28707afb474",
+        "name": "Ground floor",
+        "width": 60,
+        "height": 40,
+        "outline": null,
+        "items": [],
+        "shape": {
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "cellSize": 2,
+          "origin": {
+            "x": -5,
+            "y": 7
+          },
+          "displayUnit": "m",
+          "dimensions": [
+            {
+              "edgeId": "e_0_0_2_0",
+              "value": 4,
+              "visible": false
+            },
+            {
+              "edgeId": "e_0_4_0_0",
+              "value": 8,
+              "visible": false
+            },
+            {
+              "edgeId": "e_2_0_2_2",
+              "value": 4,
+              "visible": false
+            },
+            {
+              "edgeId": "e_2_2_5_2",
+              "value": 6,
+              "visible": false
+            },
+            {
+              "edgeId": "e_5_2_5_4",
+              "value": 4,
+              "visible": false
+            },
+            {
+              "edgeId": "e_5_4_0_4",
+              "value": 10,
+              "visible": false
+            }
+          ]
+        }
+      }
+    ],
+    "updatedAt": "2026-11-19T13:02:43.237Z"
+  },
+  {
+    "version": 1,
+    "id": "158004ec-13c0-420b-9c4e-f3f4414815d4",
+    "name": "U grid feet",
+    "unit": "m",
+    "floors": [
+      {
+        "id": "caeec11d-0dab-486c-8d95-b112f3bced1a",
+        "name": "Ground floor",
+        "width": 60,
+        "height": 40,
+        "outline": null,
+        "items": [],
+        "shape": {
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "cellSize": 2,
+          "origin": {
+            "x": -5,
+            "y": 7
+          },
+          "displayUnit": "ft",
+          "dimensions": [
+            {
+              "edgeId": "e_0_0_1_0",
+              "value": 6.561679790026246,
+              "visible": false
+            },
+            {
+              "edgeId": "e_0_4_0_0",
+              "value": 26.246719160104984,
+              "visible": false
+            },
+            {
+              "edgeId": "e_1_0_1_3",
+              "value": 19.68503937007874,
+              "visible": false
+            },
+            {
+              "edgeId": "e_4_0_5_0",
+              "value": 6.561679790026246,
+              "visible": false
+            },
+            {
+              "edgeId": "e_4_3_4_0",
+              "value": 19.68503937007874,
+              "visible": false
+            },
+            {
+              "edgeId": "e_5_0_5_4",
+              "value": 26.246719160104984,
+              "visible": false
+            },
+            {
+              "edgeId": "e_1_3_4_3",
+              "value": 19.68503937007874,
+              "visible": false
+            },
+            {
+              "edgeId": "e_5_4_0_4",
+              "value": 32.808398950131235,
+              "visible": false
+            }
+          ]
+        }
+      }
+    ],
+    "updatedAt": "2026-11-19T13:02:43.238Z"
+  }
+]

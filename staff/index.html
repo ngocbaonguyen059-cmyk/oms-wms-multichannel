@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="oms-auth-mode" content="server">
+  <meta name="theme-color" content="#0f766e">
+  <title>OMS-WMS · Staff scanner</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="/staff/styles.css">
+  <link rel="stylesheet" href="/warehouse-editor/auth-ui.css">
+  <script defer src="/staff/vendor/zxing.min.js"></script>
+  <script type="module" src="/staff/app.js"></script>
+  <script type="module" src="/src/vi-i18n.js"></script>
+</head>
+<body>
+  <header class="staff-header"><div class="staff-brand"><a class="staff-brand-link" href="/"><span class="staff-mark">O</span>OMS / WMS</a><span>SCANNER</span></div><div class="staff-header-right"><a class="staff-nav-link" href="/">Manager view</a><div id="staff-account"></div></div></header>
+  <main id="staff-main"><p>Opening your tasks…</p></main>
+  <dialog id="scan-dialog" aria-labelledby="scan-heading"><h2 id="scan-heading">Scan a code</h2><video autoplay playsinline muted></video><p role="status"></p><button type="button">Close camera</button></dialog>
+</body>
+</html>

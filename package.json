@@ -1,0 +1,9 @@
+{
+  "name": "oms-wms-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A manager workspace for order and warehouse operations",
+  "scripts": { "dev": "node server.mjs", "start": "node server.mjs", "test": "node --test tests/*.test.mjs warehouse-editor/tests/*.test.mjs" },
+  "engines": { "node": ">=20" }
+}

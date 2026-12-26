@@ -1,0 +1,10 @@
+[Unit]
+Description=Run OMS-WMS Daily Backup and Verification at 02:00
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+Unit=oms-backup.service
+
+[Install]
+WantedBy=timers.target
